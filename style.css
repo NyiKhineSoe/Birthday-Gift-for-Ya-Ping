@@ -1,0 +1,227 @@
+/* 🌈 Full Page Background */
+body {
+  background: linear-gradient(135deg, #f8e1e7, #fde2e4);
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", "Noto Sans Myanmar", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto; /* ✅ allows scrolling through full page */
+}
+
+/* 🎁 Main Box (Full Page but scrollable if needed) */
+.box {
+  background-color: #fff;
+  width: 95%;
+  max-width: 600px;
+  min-height: 100vh; /* Full screen height */
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 40px 25px;
+  text-align: center;
+  overflow-y: auto; /* ✅ allows scrolling inside if tall */
+  transition: all 0.6s ease;
+  margin: 30px 0;
+}
+
+/* 💌 Click Message */
+.message {
+  font-size: 1.6rem;
+  color: #ff7b9c;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.5s ease;
+}
+
+/* 🎉 Hidden Birthday Content */
+.hidden-message {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* 🍰 Cake Image */
+.cake {
+  width: 90%;
+  max-width: 320px;
+  border-radius: 20px;
+  margin: 15px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  object-fit: contain;
+  display: block;
+}
+
+/* 💬 Text Message */
+.wish-text {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: #e75480;
+  text-align: center;
+  line-height: 1.8;
+  width: 100%;
+  max-width: 90%;
+  white-space: pre-wrap;
+  transition: opacity 1s ease;
+}
+
+/* 🎵 Music Button */
+#playMusicBtn {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background-color: #ff8fab;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, transform 0.4s ease;
+}
+
+#playMusicBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#playMusicBtn:hover {
+  background-color: #ff4d6d;
+  transform: scale(1.05);
+}
+
+/* 🖼️ Slideshow */
+.photo-slideshow {
+  position: relative;
+  width: 90%;
+  max-width: 300px;
+  height: 320px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  background: #fff5f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-slideshow img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #fff5f7;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.photo-slideshow img.active {
+  opacity: 1;
+}
+
+/* ✨ Make a Wish Button */
+#makeWishBtn {
+  margin-top: 25px;
+  padding: 10px 25px;
+  background-color: #ff8fab;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 1s ease, transform 0.4s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  display: none;
+}
+
+#makeWishBtn.show {
+  display: inline-block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+#makeWishBtn:hover {
+  background-color: #ff4d6d;
+  transform: scale(1.05);
+}
+
+/* 🌸 Final Ending Text */
+.ending {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 1rem;
+  color: #d63384;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.ending.show {
+  opacity: 1;
+}
+
+/* 💖 Floating Hearts */
+@keyframes floatHearts {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  color: #ff6fa8;
+  font-size: 1.5rem;
+  animation: floatHearts 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 🌈 Fade-in Effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 600px) {
+  .box {
+    width: 92%;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .cake {
+    max-width: 250px;
+  }
+
+  .wish-text {
+    font-size: 0.95rem;
+  }
+
+  .photo-slideshow {
+    height: 250px;
+  }
+}
+
+
